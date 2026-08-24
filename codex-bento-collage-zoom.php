@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Codex Bento Collage Zoom for Elementor
  * Description: A full-width scroll-scrubbed bento collage that zooms continuously into its center image and reveals a headline.
- * Version: 1.0.6
+ * Version: 1.0.7
  * Author: Codex
  * Text Domain: codex-bento-collage-zoom
  * Requires at least: 6.4
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CBCZ_VERSION', '1.0.6' );
+define( 'CBCZ_VERSION', '1.0.7' );
 define( 'CBCZ_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CBCZ_URL', plugin_dir_url( __FILE__ ) );
 

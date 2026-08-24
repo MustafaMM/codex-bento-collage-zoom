@@ -253,15 +253,15 @@ class Codex_Bento_Collage_Zoom_Widget extends Widget_Base {
 		);
 
 		$this->add_control(
-			'scrub_smoothing',
+			'scroll_continuity',
 			array(
-				'label'       => esc_html__( 'Scrub smoothing', 'codex-bento-collage-zoom' ),
+				'label'       => esc_html__( 'Scroll continuity', 'codex-bento-collage-zoom' ),
 				'type'        => Controls_Manager::NUMBER,
-				'min'         => 0,
-				'max'         => 2,
-				'step'        => 0.1,
-				'default'     => 0.4,
-				'description' => esc_html__( 'A short catch-up softens wheel and touchpad steps. Zero uses the balanced 0.4-second default.', 'codex-bento-collage-zoom' ),
+				'min'         => 0.05,
+				'max'         => 0.5,
+				'step'        => 0.01,
+				'default'     => 0.18,
+				'description' => esc_html__( 'A short local ease, in seconds, that lets the motion decelerate after scrolling stops.', 'codex-bento-collage-zoom' ),
 			)
 		);
 
@@ -462,16 +462,12 @@ class Codex_Bento_Collage_Zoom_Widget extends Widget_Base {
 		$distance     = max( 200, min( 600, $this->setting_number( $settings, 'scroll_distance', 300 ) ) );
 		$headline     = isset( $settings['headline'] ) ? $settings['headline'] : '';
 		$aria         = isset( $settings['aria_label'] ) ? $settings['aria_label'] : '';
-		$smoothing    = isset( $settings['scrub_smoothing'] ) ? (float) $settings['scrub_smoothing'] : 0.4;
-
-		if ( $smoothing <= 0 ) {
-			$smoothing = 0.4;
-		}
+		$continuity   = isset( $settings['scroll_continuity'] ) ? (float) $settings['scroll_continuity'] : 0.18;
 
 		$motion_settings = array(
 			'scrollDistance' => $distance,
 			'headlineStart'  => max( 0.4, min( 0.9, isset( $settings['headline_start'] ) ? (float) $settings['headline_start'] : 0.67 ) ),
-			'scrub'          => max( 0.1, min( 2, $smoothing ) ),
+			'continuity'     => max( 0.05, min( 0.5, $continuity ) ),
 			'finalHeight'    => max( 100, min( 140, isset( $settings['final_height'] ) ? (float) $settings['final_height'] : 114 ) ),
 			'overlayStart'   => max( 0, min( 70, $this->setting_number( $settings, 'overlay_start', 0 ) ) ),
 			'overlayEnd'     => max( 0, min( 70, $this->setting_number( $settings, 'overlay_end', 18 ) ) ),
